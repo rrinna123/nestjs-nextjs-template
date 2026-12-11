@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MatchCard } from "@/components/sport/match-card";
 import { StandingsTable } from "@/components/sport/standings-table";
@@ -91,16 +91,13 @@ export default function UiKitPage() {
 
       <Section title="Select">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Select>
-            <SelectTrigger><SelectValue placeholder="Выберите сезон" /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="2023">2023/24</SelectItem>
-              <SelectItem value="2022">2022/23</SelectItem>
-            </SelectContent>
+          <Select aria-label="Выберите сезон" defaultValue="">
+            <option value="" disabled>Выберите сезон</option>
+            <option value="2023">2023/24</option>
+            <option value="2022">2022/23</option>
           </Select>
-          <Select disabled>
-            <SelectTrigger><SelectValue placeholder="Отключено" /></SelectTrigger>
-            <SelectContent><SelectItem value="x">x</SelectItem></SelectContent>
+          <Select aria-label="Отключено" disabled defaultValue="x">
+            <option value="x">Отключено</option>
           </Select>
         </div>
       </Section>

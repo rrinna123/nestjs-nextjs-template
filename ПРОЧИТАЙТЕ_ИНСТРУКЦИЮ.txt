@@ -1,0 +1,68 @@
+ПРИМЕНЕНИЕ ИСПРАВЛЕНИЙ FOOTBALL STATS
+
+ВАЖНО: это архив-патч, а не новый проект. Он содержит только исправленные и добавленные файлы.
+Он НЕ содержит .git, node_modules, .env.local и .next — эти папки/файлы останутся в вашем проекте.
+
+1. Остановите dev-сервер в PowerShell: Ctrl+C.
+
+2. Сделайте резервную копию папки проекта. Например, в Проводнике скопируйте:
+   C:\Users\u\Desktop\my-project
+   в папку my-project-backup.
+
+3. Распакуйте этот архив через Проводник (правой кнопкой → Извлечь всё).
+   Внутри будут папки frontend, backend, docs и файлы корня проекта.
+
+4. Скопируйте ВСЁ содержимое распакованной папки в:
+   C:\Users\u\Desktop\my-project
+   Сохраните структуру папок. На вопрос Windows о замене файлов нажмите «Заменить файлы в месте назначения».
+   Не удаляйте .git, node_modules или frontend/.env.local.
+
+5. Откройте PowerShell и выполните команды по одной:
+
+   cd "C:\Users\u\Desktop\my-project\frontend"
+
+   npm.cmd ci
+
+   remove-item -recurse -force .next -erroraction silentlycontinue
+
+   npm.cmd run dev
+
+   Команда npm.cmd ci переустановит frontend-зависимости строго по package-lock.json.
+   Первый запуск может занять несколько минут, пока npm скачивает пакеты.
+
+6. Откройте страницы в браузере:
+
+   http://localhost:3000
+   http://localhost:3000/ui-kit
+   http://localhost:3000/matches
+   http://localhost:3000/competitions
+   http://localhost:3000/teams
+   http://localhost:3000/statistics
+   http://localhost:3000/import
+   http://localhost:3000/settings
+
+7. Если frontend запускается, backend запускается в отдельном окне PowerShell:
+
+   cd "C:\Users\u\Desktop\my-project\backend"
+   npm.cmd install
+   npm.cmd run start:dev
+
+   API: http://localhost:3001/api
+   Пользователи: http://localhost:3001/api/users
+
+ЧТО ИСПРАВЛЕНО
+- Заполнены пустые app/(main)/layout.tsx и страницы маршрутов.
+- Заполнены app-shell, навигация, заголовки, placeholder и dashboard.
+- UI Kit переведён на обычный нативный select и HTML dialog; прямые импорты Base UI удалены из приложения.
+- Исправлен условный вызов React.useId в Input.
+- Упрощён next.config.ts: удалены экспериментальные Cache Components/PPR и лишнее правило Turbopack для CSS.
+- Для dev/build выбран Webpack через npm scripts.
+- Убран next/font/google, чтобы локальная сборка не зависела от загрузки Google Fonts.
+- Исправлены .gitignore и кодировка README.
+- Исправлен ESM-импорт AppModule в backend.
+
+ПРОВЕРКИ, ВЫПОЛНЕННЫЕ ПРИ ПОДГОТОВКЕ ПАТЧА
+- TypeScript: tsc --noEmit — без ошибок.
+- ESLint: без ошибок и предупреждений.
+- В исходниках frontend больше нет импортов @base-ui/react.
+- Полный Next.js build в среде подготовки не запускался: архив содержит Windows SWC, а среда проверки Linux и не имеет доступа к скачиванию linux SWC. Поэтому окончательный запуск нужно проверить на вашем Windows-компьютере по шагам выше.

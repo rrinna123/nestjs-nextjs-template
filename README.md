@@ -1,27 +1,51 @@
+# Football Stats
 
-# My Project
+Football statistics application built with NestJS (backend) and Next.js (frontend).
 
-NestJS (backend) + Next.js (frontend).
+## Project structure
 
-## ������
+- `backend/` — NestJS API.
+- `frontend/` — Next.js application and UI Kit.
+- `database/` — SQL schema.
+- `docs/` — project documentation.
 
-Backend:
+## Requirements
 
-```bash
-cd backend
-npm install
-npm run start:dev
+- Node.js LTS
+- npm
+
+## Run the backend
+
+Open PowerShell in the project root and run:
+
+```powershell
+cd .\backend
+npm.cmd install
+npm.cmd run start:dev
 ```
 
-Frontend:
+The API listens on `http://localhost:3001/api`.
 
-```bash
-cd frontend
-npm install
-cp .env.example .env.local
-npm run dev
+## Run the frontend
+
+Open a second PowerShell window in the project root and run:
+
+```powershell
+cd .\frontend
+Copy-Item .env.example .env.local
+npm.cmd install
+npm.cmd run dev
 ```
 
-Backend: http://localhost:3001/api
+Open `http://localhost:3000`.
 
-Frontend: http://localhost:3000
+## Main pages
+
+- `/` — dashboard
+- `/matches` — matches
+- `/competitions` — competitions
+- `/teams` — teams
+- `/statistics` — statistics
+- `/import` — data import
+- `/settings` — settings
+- `/ui-kit` — reusable UI components
