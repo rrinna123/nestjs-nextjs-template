@@ -1,0 +1,134 @@
+import type { MatchStatus, TeamShort } from "@/types/football";
+
+export interface Page<T> {
+  items: T[];
+  meta: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export interface NamedRef {
+  id: number;
+  name: string;
+}
+
+export interface Overview {
+  competitions: number;
+  teams: number;
+  matches: number;
+  finishedMatches: number;
+  goals: number;
+}
+
+export interface Competition extends NamedRef {
+  code: string;
+  type: string;
+  country: string | null;
+}
+
+export interface SeasonInfo extends NamedRef {
+  startDate: string | null;
+  endDate: string | null;
+}
+
+export interface MatchInfo {
+  id: number;
+  competition: NamedRef;
+  season: NamedRef;
+  matchday: number | null;
+  matchDate: string;
+  kickoffAt: string | null;
+  status: MatchStatus;
+  awaitingResult: boolean;
+  isAwarded: boolean;
+  venue: string | null;
+  homeTeam: TeamShort;
+  awayTeam: TeamShort;
+  homeScore: number | null;
+  awayScore: number | null;
+  homeScoreHt: number | null;
+  awayScoreHt: number | null;
+}
+
+export interface MatchDetails extends MatchInfo {
+  source: string;
+  sourceMatchId: string;
+  updatedAt: string;
+}
+
+export type Outcome = "win" | "draw" | "loss";
+
+export interface FormMatch {
+  matchId: number;
+  matchDate: string;
+  competition: string;
+  opponent: TeamShort;
+  isHome: boolean;
+  goalsFor: number;
+  goalsAgainst: number;
+  outcome: Outcome;
+  isAwarded: boolean;
+}
+
+export interface MatchForm {
+  limit: number;
+  home: FormMatch[];
+  away: FormMatch[];
+}
+
+export interface Metric {
+  key: string;
+  home: number | null;
+  away: number | null;
+}
+
+export interface Sample {
+  matches: number;
+  dateFrom: string | null;
+  dateTo: string | null;
+  matchesWithHalfTime: number;
+}
+
+export interface MatchStats {
+  period: { limit: number; homeSample: Sample; awaySample: Sample; metrics: Metric[] };
+  match: Metric[];
+}
+
+export interface HeadToHead {
+  total: number;
+  homeTeamWins: number;
+  draws: number;
+  awayTeamWins: number;
+  items: MatchInfo[];
+}
+
+export type ImportStatus = "pending" | "running" | "completed" | "completed_with_errors" | "failed";
+
+export interface ImportJob {
+  id: number;
+  origin: "snapshot" | "github";
+  datasets: string[];
+  status: ImportStatus;
+  totalCount: number;
+  createdCount: number;
+  updatedCount: number;
+  skippedCount: number;
+  errorCount: number;
+  createdAt: string;
+  finishedAt: string | null;
+}
+
+export interface ImportErrorItem {
+  id: string;
+  sourceFile: string | null;
+  lineNumber: number | null;
+  rawRecord: string | null;
+  message: string;
+}
+
+export interface SessionInfo {
+  id: string;
+  userAgent: string | null;
+  startedAt: string;
+  lastUsedAt: string;
+  expiresAt: string;
+  isCurrent: boolean;
+}

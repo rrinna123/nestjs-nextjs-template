@@ -1,22 +1,10 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import type { AppService } from './app.service.js';
 
 describe('AppController', () => {
-  let appController: AppController;
-
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
-
-    appController = app.get<AppController>(AppController);
-  });
-
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
+  it('возвращает состояние сервиса', async () => {
+    const service = { checkHealth: vi.fn().mockResolvedValue({ status: 'ok', database: 'up' }) };
+    const controller = new AppController(service as unknown as AppService);
+    await expect(controller.check()).resolves.toEqual({ status: 'ok', database: 'up' });
   });
 });

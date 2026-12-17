@@ -1,3 +1,6 @@
+-- Проект полной модели данных. Таблицы создаются миграциями: backend/src/database/migrations.
+-- Чем они отличаются от этого файла и почему: docs/07-decisions.md.
+
 CREATE TABLE countries (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,

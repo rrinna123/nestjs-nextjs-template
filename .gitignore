@@ -10,3 +10,7 @@ build/
 *.tsbuildinfo
 .DS_Store
 .vs/
+
+.env
+.postgres/
+.mail/

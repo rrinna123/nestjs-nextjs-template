@@ -1,5 +1,10 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { RequireAdmin } from "@/features/auth/require-auth";
+import { ImportsView } from "@/features/imports/imports-view";
 
 export default function Page() {
-  return <PagePlaceholder title="Импорт данных" description="Загрузка и проверка внешних данных." />;
+  return (
+    <RequireAdmin>
+      <ImportsView />
+    </RequireAdmin>
+  );
 }

@@ -1,9 +1,12 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { User } from './entities/user.entity.js';
 import { UsersService } from './users.service.js';
-import { UsersController } from './users.controller.js';
 
+/** Работа с аккаунтами. HTTP-часть вынесена в UsersHttpModule, чтобы не было циклов между модулями. */
 @Module({
-  controllers: [UsersController],
+  imports: [TypeOrmModule.forFeature([User])],
   providers: [UsersService],
+  exports: [UsersService],
 })
 export class UsersModule {}

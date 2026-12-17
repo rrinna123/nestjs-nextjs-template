@@ -1,34 +1,39 @@
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { formatDate, formatDateTime } from "@/lib/format";
+import type { MatchCardData } from "@/types/football";
+import { MatchStatusBadge } from "./match-status-badge";
 import { Score } from "./score";
 import { TeamCrest } from "./team-crest";
-import type { MatchCardData } from "@/types/football";
 
-function StatusBadge({ m }: { m: MatchCardData }) {
-  if (m.status === "live") return <Badge variant="live">LIVE {m.minute}′</Badge>;
-  if (m.status === "finished") return <Badge>Завершён</Badge>;
-  if (m.status === "postponed") return <Badge variant="warning">Перенесён</Badge>;
-  return <Badge variant="primary">{new Date(m.kickoff).toLocaleString("ru-RU", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</Badge>;
-}
-
-export function MatchCard({ match }: { match: MatchCardData }) {
-  return (
-    <Card className="p-4 transition-shadow hover:shadow-pop">
-      <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
-        <span>{match.competition}</span>
-        <StatusBadge m={match} />
+export function MatchCard({ match, href }: { match: MatchCardData; href?: string }) {
+  const date = match.kickoff ? formatDateTime(match.kickoff) : match.matchDate ? formatDate(match.matchDate) : null;
+  const card = (
+    <Card className="h-full gap-0 p-4 transition-shadow hover:shadow-pop">
+      <div className="mb-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span className="truncate">{match.competition}</span>
+        <MatchStatusBadge {...match} />
       </div>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-        <div className="flex flex-col items-center gap-2 text-center">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-3">
+        <div className="flex min-w-0 flex-col items-center gap-2 text-center">
           <TeamCrest team={match.homeTeam} size="lg" />
           <span className="text-sm font-medium">{match.homeTeam.name}</span>
         </div>
-        <Score home={match.homeScore} away={match.awayScore} live={match.status === "live"} />
-        <div className="flex flex-col items-center gap-2 text-center">
+        <div className="flex h-16 items-center">
+          <Score home={match.homeScore} away={match.awayScore} live={match.status === "live"} />
+        </div>
+        <div className="flex min-w-0 flex-col items-center gap-2 text-center">
           <TeamCrest team={match.awayTeam} size="lg" />
           <span className="text-sm font-medium">{match.awayTeam.name}</span>
         </div>
       </div>
+      {date && <p className="mt-auto pt-3 text-center text-xs text-muted-foreground">{date}</p>}
     </Card>
+  );
+  if (!href) return card;
+  return (
+    <Link href={href} className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      {card}
+    </Link>
   );
 }

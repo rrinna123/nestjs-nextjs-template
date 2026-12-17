@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -20,7 +21,7 @@ export function EmptyState({
   description?: string;
 }) {
   return (
-    <Card className="p-6 text-center">
+    <Card className="gap-0 p-6 text-center">
       <h2 className="font-semibold">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{description}</p>
     </Card>
@@ -30,14 +31,21 @@ export function EmptyState({
 export function ErrorState({
   title = "Не удалось загрузить данные",
   description = "Попробуйте обновить страницу позже.",
+  onRetry,
 }: {
   title?: string;
   description?: string;
+  onRetry?: () => void;
 }) {
   return (
-    <Card className="border-danger/30 p-6" role="alert">
+    <Card className="gap-0 p-6 ring-danger/30" role="alert">
       <h2 className="font-semibold text-danger">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+      {onRetry && (
+        <Button variant="outline" size="sm" className="mt-3 w-fit" onClick={onRetry}>
+          Повторить
+        </Button>
+      )}
     </Card>
   );
 }

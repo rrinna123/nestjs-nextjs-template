@@ -1,51 +1,58 @@
 # Football Stats
 
-Football statistics application built with NestJS (backend) and Next.js (frontend).
+Футбольная статистика и аналитика матчей. Backend на NestJS и PostgreSQL, frontend на Next.js.
 
-## Project structure
+## Запуск
 
-- `backend/` — NestJS API.
-- `frontend/` — Next.js application and UI Kit.
-- `database/` — SQL schema.
-- `docs/` — project documentation.
+Нужен Node.js 20.19+, 22.13+ или 24.11+. PostgreSQL отдельно ставить не нужно: он скачается вместе с зависимостями.
 
-## Requirements
-
-- Node.js LTS
-- npm
-
-## Run the backend
-
-Open PowerShell in the project root and run:
+В PowerShell, в корне проекта:
 
 ```powershell
-cd .\backend
-npm.cmd install
-npm.cmd run start:dev
+npm.cmd start
 ```
 
-The API listens on `http://localhost:3001/api`.
+Команда сама:
 
-## Run the frontend
+1. создаст `backend/.env` со случайными секретами;
+2. установит зависимости (в первый раз несколько минут);
+3. запустит PostgreSQL на порту 5433 и применит миграции;
+4. спросит email и пароль первого администратора;
+5. импортирует футбольные данные, если база пустая;
+6. запустит backend и frontend.
 
-Open a second PowerShell window in the project root and run:
+| Адрес | Что там |
+|---|---|
+| http://localhost:3000 | сайт |
+| http://localhost:3001/api/docs | Swagger |
+| http://localhost:3001/api/v1/health | проверка API и базы |
 
-```powershell
-cd .\frontend
-Copy-Item .env.example .env.local
-npm.cmd install
-npm.cmd run dev
-```
+Остановить всё: `Ctrl+C`. Следующий запуск — та же команда, выполненные шаги пропускаются.
 
-Open `http://localhost:3000`.
+**Где письма.** Пока не настроен SMTP, письма подтверждения и сброса пароля сохраняются файлами в `backend/.mail`. Откройте последний `.html` в браузере и нажмите кнопку. Для реальной отправки задайте в `backend/.env` `MAIL_TRANSPORT=smtp` и `SMTP_*`.
 
-## Main pages
+**Регистрация.** В `.env.example` она открыта, чтобы её можно было показать. `REGISTRATION_ENABLED=false` закрывает её: новые аккаунты создаются только приглашением из раздела «Настройки».
 
-- `/` — dashboard
-- `/matches` — matches
-- `/competitions` — competitions
-- `/teams` — teams
-- `/statistics` — statistics
-- `/import` — data import
-- `/settings` — settings
-- `/ui-kit` — reusable UI components
+## Команды backend
+
+Выполняются в папке `backend`. Всем, кроме `db:start` и `test`, нужна запущенная база.
+
+| Команда | Действие |
+|---|---|
+| `npm.cmd run db:start` | только база |
+| `npm.cmd run migration:run` | применить миграции |
+| `npm.cmd run migration:revert` | отменить последнюю миграцию |
+| `npm.cmd run admin:create` | создать администратора или задать ему новый пароль |
+| `npm.cmd run import:run` | импорт из копии в проекте, `-- --github` берёт свежие файлы |
+| `npm.cmd test` | модульные тесты |
+| `npm.cmd run test:e2e` | тесты API на отдельной базе `football_stats_test` |
+
+Вместо встроенной базы подойдёт любая PostgreSQL 15+: укажите её в `DB_*`. Есть и `docker-compose.yml`.
+
+## Структура
+
+- `backend/src/modules/` — модули API, по одному на область.
+- `backend/src/database/migrations/` — схема базы. Вручную таблицы не создаются.
+- `backend/data/openfootball-europe/` — копия исходных файлов импорта.
+- `frontend/src/app/` — страницы, `frontend/src/features/` — код разделов.
+- `docs/` — документация. Начните с `07-decisions.md` (решения и ограничения) и `08-auth-api.md` (авторизация).

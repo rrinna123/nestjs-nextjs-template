@@ -1,11 +1,9 @@
-import { demoMatches, demoStandings } from "@/app/ui-kit/demo-data";
+import { today } from "@/lib/format";
 
-export const overviewStats = [
-  { label: "Матчей в сезоне", value: 380, hint: "Демонстрационные данные" },
-  { label: "Забито голов", value: 1024, hint: "2,69 гола за матч" },
-  { label: "Команд", value: 20, hint: "Пример турнирной базы" },
-  { label: "Турниров", value: 3, hint: "Демо-данные" },
-] as const;
-
-export const recentMatches = demoMatches;
-export const topStandings = demoStandings;
+/** Запросы главной страницы. Демонстрационных данных здесь больше нет. */
+export const overviewPaths = {
+  totals: "/overview",
+  competitions: "/competitions?limit=50",
+  upcoming: () => `/matches?status=scheduled&dateFrom=${today()}&order=asc&limit=6`,
+  latest: "/matches?status=finished&order=desc&limit=6",
+};

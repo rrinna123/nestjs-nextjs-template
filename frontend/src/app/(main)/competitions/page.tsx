@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { CompetitionsView } from "@/features/competitions/competitions-view";
 
 export default function Page() {
-  return <PagePlaceholder title="Соревнования" description="Список турниров, лиг и сезонов." />;
+  return <CompetitionsView />;
 }

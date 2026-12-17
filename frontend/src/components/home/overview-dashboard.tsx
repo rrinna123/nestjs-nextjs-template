@@ -1,59 +1,89 @@
+"use client";
+
 import Link from "next/link";
-import { MatchCard } from "@/components/sport/match-card";
-import { StandingsTable } from "@/components/sport/standings-table";
-import { StatBlock } from "@/components/sport/stat-block";
-import { Card } from "@/components/ui/card";
+import { useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
-import { overviewStats, recentMatches, topStandings } from "@/lib/overview-data";
+import { EmptyState, ErrorState, LoadingState } from "@/components/layout/state-views";
+import { MatchCard } from "@/components/sport/match-card";
+import { StatBlock } from "@/components/sport/stat-block";
+import { useAuth } from "@/features/auth/auth-provider";
+import { Standings } from "@/features/competitions/standings";
+import { toMatchCard } from "@/features/matches/to-card";
+import { useApi } from "@/hooks/use-api";
+import type { Competition, MatchInfo, Overview, Page } from "@/lib/api/types";
+import { formatNumber } from "@/lib/format";
+import { overviewPaths } from "@/lib/overview-data";
 
 export function OverviewDashboard() {
+  const { user } = useAuth();
+  const totals = useApi<Overview>(overviewPaths.totals);
+  const competitions = useApi<Page<Competition>>(overviewPaths.competitions);
+  const [upcomingPath] = useState(overviewPaths.upcoming);
+
+  if (totals.loading) return <LoadingState />;
+  if (totals.error) return <ErrorState description={totals.error.message} onRetry={totals.reload} />;
+  const stats = totals.data!;
+
   return (
     <div className="space-y-8">
-      <PageHeader
-        title="Обзор"
-        description="Основные показатели футбольного сезона и последние матчи."
-        actions={
-          <Link
-            href="/ui-kit"
-            className="inline-flex h-10 items-center justify-center rounded-md border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-muted"
-          >
-            Открыть UI Kit
-          </Link>
-        }
-      />
-
-      <section aria-label="Основные показатели" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {overviewStats.map((item) => (
-          <StatBlock key={item.label} label={item.label} value={item.value} hint={item.hint} />
-        ))}
-      </section>
-
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold">Последние матчи</h2>
-          <Link href="/matches" className="text-sm font-medium text-primary hover:underline">Все матчи</Link>
+      <PageHeader title="Обзор" description="Матчи и таблицы по данным openfootball." />
+      {stats.matches === 0 ? (
+        <div className="space-y-4">
+          <EmptyState title="В базе пока нет матчей" description="Данные появятся после первого импорта." />
+          {user?.role === "admin" && (
+            <p className="text-center">
+              <Link href="/import" className="text-sm font-medium text-primary hover:underline">Перейти к импорту</Link>
+            </p>
+          )}
         </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {recentMatches.map((match) => <MatchCard key={match.id} match={match} />)}
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold">Турнирная таблица</h2>
-          <Link href="/competitions" className="text-sm font-medium text-primary hover:underline">Все соревнования</Link>
-        </div>
-        <StandingsTable rows={topStandings} />
-      </section>
-
-      <Card className="p-5">
-        <h2 className="font-semibold">О проекте</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          Football Stats — интерфейс для просмотра футбольных матчей, команд,
-          соревнований и статистики. Сейчас отображаются демонстрационные данные;
-          подключение реальной базы и API выполняется отдельно.
-        </p>
-      </Card>
+      ) : (
+        <>
+          <section aria-label="Основные показатели" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <StatBlock label="Матчей" value={formatNumber(stats.matches)} hint={`Сыграно ${formatNumber(stats.finishedMatches)}`} />
+            <StatBlock
+              label="Голов"
+              value={formatNumber(stats.goals)}
+              hint={stats.finishedMatches ? `${formatNumber(stats.goals / stats.finishedMatches)} за матч` : undefined}
+            />
+            <StatBlock label="Команд" value={stats.teams} />
+            <StatBlock label="Соревнований" value={stats.competitions} />
+          </section>
+          <MatchSection title="Ближайшие матчи" path={upcomingPath} allHref="/matches?status=scheduled" empty="Запланированных матчей в базе нет." />
+          <MatchSection title="Последние результаты" path={overviewPaths.latest} allHref="/matches?status=finished" empty="Сыгранных матчей в базе нет." />
+          <section className="space-y-4">
+            <SectionTitle title="Турнирные таблицы" href="/competitions" link="Все соревнования" />
+            {competitions.loading && <LoadingState />}
+            {competitions.error && <ErrorState description={competitions.error.message} onRetry={competitions.reload} />}
+            <div className="grid gap-6 lg:grid-cols-2">
+              {competitions.data?.items.map((item) => <Standings key={item.id} competition={item} maxRows={5} />)}
+            </div>
+          </section>
+        </>
+      )}
     </div>
+  );
+}
+
+function SectionTitle({ title, href, link }: { title: string; href: string; link: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <h2 className="text-xl font-semibold">{title}</h2>
+      <Link href={href} className="text-sm font-medium text-primary hover:underline">{link}</Link>
+    </div>
+  );
+}
+
+function MatchSection({ title, path, allHref, empty }: { title: string; path: string; allHref: string; empty: string }) {
+  const { data, error, loading, reload } = useApi<Page<MatchInfo>>(path);
+  return (
+    <section className="space-y-4">
+      <SectionTitle title={title} href={allHref} link="Все матчи" />
+      {loading && <LoadingState />}
+      {error && <ErrorState description={error.message} onRetry={reload} />}
+      {data?.items.length === 0 && <EmptyState description={empty} />}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {data?.items.map((match) => <MatchCard key={match.id} match={toMatchCard(match)} href={`/matches/${match.id}`} />)}
+      </div>
+    </section>
   );
 }

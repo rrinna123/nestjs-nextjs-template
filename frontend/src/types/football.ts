@@ -1,4 +1,4 @@
-export type MatchStatus = "scheduled" | "live" | "finished" | "postponed";
+export type MatchStatus = "scheduled" | "live" | "finished" | "postponed" | "cancelled";
 
 export interface TeamShort {
   id: number;
@@ -14,9 +14,12 @@ export interface MatchCardData {
   homeScore: number | null;
   awayScore: number | null;
   status: MatchStatus;
-  kickoff: string;   // ISO-дата
-  minute?: number;   // для live
+  kickoff: string | null; // ISO-дата и время, null — время неизвестно
+  matchDate?: string; // ГГГГ-ММ-ДД
+  minute?: number; // для live
   competition?: string;
+  awaitingResult?: boolean; // матч прошёл, результата в источнике ещё нет
+  isAwarded?: boolean; // технический результат
 }
 
 export interface StandingRow {

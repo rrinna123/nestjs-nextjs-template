@@ -1,12 +1,17 @@
 import { Controller, Get } from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Public } from '@modules/authorization/authorization.decorators.js';
 import { AppService } from './app.service.js';
 
-@Controller()
+@ApiTags('Состояние сервиса')
+@Controller('health')
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
+  @Public()
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @ApiOperation({ summary: 'Проверка API и подключения к базе' })
+  check() {
+    return this.appService.checkHealth();
   }
 }

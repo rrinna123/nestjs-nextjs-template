@@ -6,5 +6,7 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
+    // Тесты делят одну базу, поэтому файлы идут по очереди.
+    fileParallelism: false,
   },
 });

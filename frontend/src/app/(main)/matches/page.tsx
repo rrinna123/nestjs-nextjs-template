@@ -1,5 +1,11 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { Suspense } from "react";
+import { LoadingState } from "@/components/layout/state-views";
+import { MatchesView } from "@/features/matches/matches-view";
 
 export default function Page() {
-  return <PagePlaceholder title="Матчи" description="Просмотр сыгранных, текущих и запланированных матчей." />;
+  return (
+    <Suspense fallback={<LoadingState />}>
+      <MatchesView />
+    </Suspense>
+  );
 }
