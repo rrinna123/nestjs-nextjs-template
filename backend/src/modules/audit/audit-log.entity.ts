@@ -14,6 +14,9 @@ export enum AuditAction {
   InvitationAccepted = 'users.invitation_accepted',
   UserChanged = 'users.changed',
   ImportStarted = 'imports.started',
+  ModelTrainingStarted = 'models.training_started',
+  ModelActivated = 'models.activated',
+  PredictionsStarted = 'predictions.started',
 }
 
 @Entity('audit_log')

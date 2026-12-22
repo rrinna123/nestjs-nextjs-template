@@ -132,3 +132,110 @@ export interface SessionInfo {
   expiresAt: string;
   isCurrent: boolean;
 }
+
+export interface PredictionTotal {
+  line: number;
+  over: number;
+  under: number;
+}
+
+export interface Prediction {
+  id: string;
+  matchId: number;
+  isCurrent: boolean;
+  madeBeforeKickoff: boolean;
+  outcome: { home: number; draw: number; away: number };
+  expectedGoals: { home: number; away: number };
+  totals: PredictionTotal[];
+  bothTeamsScore: number;
+  topScores: { home: number; away: number; probability: number }[];
+  features: Record<string, Record<string, number | null>>;
+  warnings: string[];
+  model: { id: number; code: string; name: string; version: number };
+  trainingData: { matches: number; dateFrom: string | null; dateTo: string | null };
+  createdAt: string;
+}
+
+export interface PredictionHistoryItem extends Prediction {
+  match: MatchInfo;
+}
+
+export interface Metrics {
+  matches: number;
+  brier: number | null;
+  logLoss: number | null;
+  accuracy: number | null;
+  over25Brier?: number;
+  bttsBrier?: number;
+}
+
+export interface CalibrationBin {
+  from: number;
+  to: number;
+  count: number;
+  predicted: number;
+  observed: number;
+}
+
+export interface ModelReport {
+  metrics: Metrics;
+  baseline: Metrics;
+  calibrationError: number | null;
+  calibration: Record<"home" | "draw" | "away", CalibrationBin[]>;
+  byCompetition: { competitionId: number; model: Metrics; baseline: Metrics }[];
+  evaluatedFrom: string | null;
+  evaluatedTo: string | null;
+  minTeamMatches: number;
+}
+
+export interface ModelVersion {
+  id: number;
+  modelCode: string;
+  modelName: string;
+  version: number;
+  params: Record<string, number>;
+  status: "training" | "ready" | "failed";
+  isActive: boolean;
+  trainedAt: string | null;
+  dataFrom: string | null;
+  dataTo: string | null;
+  trainingMatches: number | null;
+  report: ModelReport | null;
+  errorMessage: string | null;
+  createdAt: string;
+}
+
+export interface ModelCatalog {
+  available: boolean;
+  version: string | null;
+  error: string | null;
+  models: { code: string; name: string; description: string; defaultParams: Record<string, number> }[];
+}
+
+export interface PredictionRun {
+  id: number;
+  modelVersionId: number;
+  modelName: string;
+  competitionId: number | null;
+  status: ImportStatus;
+  totalCount: number;
+  createdCount: number;
+  skippedCount: number;
+  errorCount: number;
+  errors: { matchId: number | null; message: string }[];
+  createdAt: string;
+  finishedAt: string | null;
+}
+
+export interface DatasetSummary {
+  totalMatches: number;
+  finished: number;
+  usable: number;
+  excludedAwarded: number;
+  withHalfTime: number;
+  withShots: number;
+  withCorners: number;
+  dateFrom: string | null;
+  dateTo: string | null;
+  byCompetition: { competitionId: number; name: string; usable: number; dateFrom: string | null; dateTo: string | null }[];
+}

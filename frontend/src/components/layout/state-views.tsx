@@ -16,14 +16,17 @@ export function LoadingState({ label = "Загрузка данных..." }: { l
 export function EmptyState({
   title = "Нет данных",
   description = "Здесь пока ничего нет.",
+  children,
 }: {
   title?: string;
   description?: string;
+  children?: React.ReactNode;
 }) {
   return (
     <Card className="gap-0 p-6 text-center">
       <h2 className="font-semibold">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+      {children}
     </Card>
   );
 }

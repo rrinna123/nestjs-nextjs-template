@@ -4,7 +4,7 @@
 
 ## Запуск
 
-Нужен Node.js 20.19+, 22.13+ или 24.11+. PostgreSQL отдельно ставить не нужно: он скачается вместе с зависимостями.
+Нужен Node.js 20.19+, 22.13+ или 24.11+. Для прогнозов нужен ещё Python 3.10+ (без него сайт работает, но без прогнозов). PostgreSQL отдельно ставить не нужно: он скачается вместе с зависимостями.
 
 В PowerShell, в корне проекта:
 
@@ -19,7 +19,8 @@ npm.cmd start
 3. запустит PostgreSQL на порту 5433 и применит миграции;
 4. спросит email и пароль первого администратора;
 5. импортирует футбольные данные, если база пустая;
-6. запустит backend и frontend.
+6. запустит Python-сервис прогнозов, обучит модель и рассчитает прогнозы;
+7. запустит backend и frontend.
 
 | Адрес | Что там |
 |---|---|
@@ -44,6 +45,8 @@ npm.cmd start
 | `npm.cmd run migration:revert` | отменить последнюю миграцию |
 | `npm.cmd run admin:create` | создать администратора или задать ему новый пароль |
 | `npm.cmd run import:run` | импорт из копии в проекте, `-- --github` берёт свежие файлы |
+| `npm.cmd run predictions:run` | пересчитать прогнозы активной моделью |
+| `npm.cmd run ml:export` | выгрузить выборку для модели в `ml-service/data/matches.csv` |
 | `npm.cmd test` | модульные тесты |
 | `npm.cmd run test:e2e` | тесты API на отдельной базе `football_stats_test` |
 
@@ -54,5 +57,6 @@ npm.cmd start
 - `backend/src/modules/` — модули API, по одному на область.
 - `backend/src/database/migrations/` — схема базы. Вручную таблицы не создаются.
 - `backend/data/openfootball-europe/` — копия исходных файлов импорта.
+- `ml-service/` — Python-сервис прогнозов (FastAPI).
 - `frontend/src/app/` — страницы, `frontend/src/features/` — код разделов.
-- `docs/` — документация. Начните с `07-decisions.md` (решения и ограничения) и `08-auth-api.md` (авторизация).
+- `docs/` — документация. Начните с `07-decisions.md` (решения и ограничения), `08-auth-api.md` (авторизация) и `09-predictions.md` (прогнозы).

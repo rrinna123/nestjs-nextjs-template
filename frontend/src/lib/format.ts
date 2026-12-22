@@ -22,3 +22,18 @@ export function plural(count: number, one: string, few: string, many: string): s
 export function today(): string {
   return new Date().toLocaleDateString("sv-SE");
 }
+
+/** 0.4567 → «46%». */
+export function formatPercent(value: number): string {
+  return `${Math.round(value * 100)}%`;
+}
+
+/** Показатели точности: три знака, чтобы было видно разницу между моделями. */
+export function formatMetric(value: number): string {
+  return value.toLocaleString("ru-RU", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+}
+
+/** Ставит точку в конце фразы, если её там ещё нет (даты уже кончаются на «г.»). */
+export function endSentence(text: string): string {
+  return text.endsWith(".") ? text : `${text}.`;
+}

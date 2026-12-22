@@ -10,6 +10,7 @@ import { ComparisonSection, MatchStatsSection } from "./comparison-section";
 import { FormSection } from "./form-section";
 import { HeadToHeadSection } from "./head-to-head-section";
 import { MatchHeader } from "./match-header";
+import { PredictionSection } from "./prediction-section";
 import { ResultsChart } from "./results-chart";
 
 const PERIODS = [5, 10] as const;
@@ -34,6 +35,7 @@ export function MatchAnalytics({ id }: { id: string }) {
         <Link href="/matches" className="mb-4 inline-block text-sm font-medium text-primary hover:underline">← Все матчи</Link>
         <MatchHeader match={match.data} />
       </div>
+      <PredictionSection match={match.data} />
       <Analytics match={match.data} />
     </div>
   );
@@ -84,7 +86,7 @@ function Analytics({ match }: { match: MatchDetails }) {
       {headToHead.data && <HeadToHeadSection match={match} data={headToHead.data} />}
 
       <p className="text-xs leading-5 text-muted-foreground">
-        Источник: {match.source}. В расчёт входят только матчи, сыгранные до даты этого матча. Прогнозы не строятся.
+        Источник: {match.source}. Форма, сравнение и очные встречи считаются только по матчам, сыгранным до даты этого матча.
       </p>
     </>
   );

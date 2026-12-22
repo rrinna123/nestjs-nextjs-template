@@ -39,6 +39,15 @@ function jwtSecret(): string {
   return value;
 }
 
+function mlToken(): string | null {
+  const value = process.env.ML_SERVICE_TOKEN?.trim();
+  if (!value) return null;
+  if (value.length < 32 || value.startsWith(DEV_SECRET_MARKER)) {
+    throw new Error('ML_SERVICE_TOKEN должен быть случайной строкой не короче 32 символов, одинаковой для backend и ml-service.');
+  }
+  return value;
+}
+
 /** Единственное место, где читаются переменные окружения. */
 export const appConfig = registerAs('app', () => {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -84,6 +93,13 @@ export const appConfig = registerAs('app', () => {
       smtpSecure: flag('SMTP_SECURE', false),
       smtpUser: process.env.SMTP_USER?.trim() || undefined,
       smtpPassword: process.env.SMTP_PASSWORD || undefined,
+    },
+    ml: {
+      url: new URL(text('ML_SERVICE_URL', 'http://127.0.0.1:8001')).origin,
+      // Без токена backend работает, а прогнозы отвечают «сервис не настроен».
+      token: mlToken(),
+      timeoutMs: integer('ML_REQUEST_TIMEOUT_MS', 60_000),
+      evaluateTimeoutMs: integer('ML_EVALUATE_TIMEOUT_MS', 600_000),
     },
     openfootball: {
       snapshotDirectory: text('OPENFOOTBALL_SNAPSHOT_DIR', 'data/openfootball-europe'),

@@ -11,6 +11,7 @@ export const navItems: NavItem[] = [
   { href: "/teams", label: "Команды" },
   { href: "/statistics", label: "Статистика" },
   { href: "/import", label: "Импорт данных", adminOnly: true },
+  { href: "/models", label: "Модели прогнозов", adminOnly: true },
   { href: "/settings", label: "Настройки" },
   { href: "/ui-kit", label: "UI Kit" },
 ];
