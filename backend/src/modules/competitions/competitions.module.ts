@@ -8,5 +8,6 @@ import { CompetitionsService } from './competitions.service.js';
   imports: [TypeOrmModule.forFeature([Competition, CompetitionSeason])],
   controllers: [CompetitionsController],
   providers: [CompetitionsService],
+  exports: [CompetitionsService],
 })
 export class CompetitionsModule {}

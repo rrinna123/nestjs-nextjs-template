@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { TeamCrest } from "./team-crest";
 import type { StandingRow } from "@/types/football";
@@ -25,7 +26,7 @@ export function StandingsTable({ rows }: { rows: StandingRow[] }) {
               <TableCell>
                 <div className="flex items-center gap-2">
                   <TeamCrest team={r.team} size="sm" />
-                  <span className="whitespace-nowrap">{r.team.name}</span>
+                  <Link href={`/teams/${r.team.id}`} className="whitespace-nowrap hover:text-primary hover:underline">{r.team.name}</Link>
                 </div>
               </TableCell>
               <TableCell className="text-center tabular-nums">{r.played}</TableCell>

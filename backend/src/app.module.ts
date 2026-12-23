@@ -12,6 +12,8 @@ import { RolesGuard } from '@modules/authorization/roles.guard.js';
 import { CompetitionsModule } from '@modules/competitions/competitions.module.js';
 import { ImportsModule } from '@modules/imports/imports.module.js';
 import { MatchesModule } from '@modules/matches/matches.module.js';
+import { StatisticsModule } from '@modules/statistics/statistics.module.js';
+import { TeamsModule } from '@modules/teams/teams.module.js';
 import { PredictionsModule } from '@modules/predictions/predictions.module.js';
 import { OverviewModule } from '@modules/overview/overview.module.js';
 import { UsersHttpModule } from '@modules/users/users-http.module.js';
@@ -30,7 +32,7 @@ import { AppService } from './app.service.js';
     }),
     DatabaseModule, SecurityModule, AuditLogModule,
     AuthModule, UsersHttpModule,
-    CompetitionsModule, MatchesModule, OverviewModule, ImportsModule, PredictionsModule,
+    CompetitionsModule, MatchesModule, OverviewModule, ImportsModule, PredictionsModule, TeamsModule, StatisticsModule,
   ],
   controllers: [AppController],
   providers: [

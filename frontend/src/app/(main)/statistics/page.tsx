@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { StatisticsView } from "@/features/statistics/statistics-view";
 
 export default function Page() {
-  return <PagePlaceholder title="Статистика" description="Сводные показатели команд и матчей." />;
+  return <StatisticsView />;
 }

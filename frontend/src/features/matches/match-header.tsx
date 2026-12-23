@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MatchStatusBadge } from "@/components/sport/match-status-badge";
 import { Score } from "@/components/sport/score";
 import { TeamCrest } from "@/components/sport/team-crest";
@@ -50,7 +51,7 @@ function Team({ team, role }: { team: TeamShort; role: string }) {
   return (
     <div className="flex min-w-0 flex-col items-center gap-2 text-center">
       <TeamCrest team={team} size="lg" />
-      <p className="text-sm font-semibold sm:text-lg">{team.name}</p>
+      <Link href={`/teams/${team.id}`} className="text-sm font-semibold hover:text-primary hover:underline sm:text-lg">{team.name}</Link>
       <p className="text-xs text-muted-foreground">{role}</p>
     </div>
   );

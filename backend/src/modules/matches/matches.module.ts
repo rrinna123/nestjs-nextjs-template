@@ -9,5 +9,6 @@ import { MatchesService } from './matches.service.js';
   imports: [TypeOrmModule.forFeature([Match, Team, TeamMatchStats])],
   controllers: [MatchesController],
   providers: [MatchesService, MatchAnalyticsService],
+  exports: [MatchesService],
 })
 export class MatchesModule {}

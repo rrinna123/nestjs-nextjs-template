@@ -239,3 +239,76 @@ export interface DatasetSummary {
   dateTo: string | null;
   byCompetition: { competitionId: number; name: string; usable: number; dateFrom: string | null; dateTo: string | null }[];
 }
+
+export interface TeamListItem extends TeamShort {
+  country: string;
+  competitions: NamedRef[];
+  played: number;
+}
+
+export interface TeamSummary {
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  points: number;
+  pointsPerGame: number | null;
+  goalsForAvg: number | null;
+  goalsAgainstAvg: number | null;
+  cleanSheets: number;
+  bothTeamsScoredShare: number | null;
+  over25Share: number | null;
+}
+
+export interface TeamSeason {
+  competition: NamedRef;
+  season: NamedRef;
+  position: number | null;
+  teamsCount: number;
+  played: number;
+  points: number;
+  goalsFor: number;
+  goalsAgainst: number;
+}
+
+export interface TeamDetails extends TeamShort {
+  country: string;
+  overall: TeamSummary;
+  home: TeamSummary;
+  away: TeamSummary;
+  seasons: TeamSeason[];
+  recent: FormMatch[];
+  upcoming: MatchInfo[];
+}
+
+export interface TeamRate {
+  team: TeamShort;
+  played: number;
+  goals: number;
+  perMatch: number;
+}
+
+export interface Statistics {
+  totals: {
+    matches: number;
+    goals: number;
+    goalsPerMatch: number | null;
+    homeWinShare: number | null;
+    drawShare: number | null;
+    awayWinShare: number | null;
+    over25Share: number | null;
+    bothTeamsScoredShare: number | null;
+    cleanSheetShare: number | null;
+    firstHalfGoalsShare: number | null;
+    dateFrom: string | null;
+    dateTo: string | null;
+  };
+  scores: { home: number; away: number; count: number }[];
+  byMonth: { month: string; matches: number; goals: number; goalsPerMatch: number }[];
+  bestAttack: TeamRate[];
+  bestDefence: TeamRate[];
+  highestScoring: MatchInfo[];
+  biggestWins: MatchInfo[];
+}
